@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: notificator
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: 8083
+
+aws:
+  region: eu-central-1
+  accessKey: test
+  secretKey: test
+  endpoint: http://localhost:4566
+  sqsQueueUrl: http://localhost:4566/000000000000/currency-notifications

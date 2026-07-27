@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: core-service
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/currency
+#    username: temich719
+#    password: 007953hh
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    open-in-view: false
+
+server:
+  port: 8083
+
+grpc:
+  client:
+    currency-generator:
+      address: static://localhost:9091
+      negotiation-type: plaintext
+
+#aws:
+#  region: eu-central-1
+#  accessKey: aws_login
+#  secretKey: aws_password
+#  endpoint: http://localhost:4566
+#  s3Bucket: currency-snapshots
+#  sqsQueueUrl: http://localhost:4566/000000000000/currency-notifications

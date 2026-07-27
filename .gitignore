@@ -1,0 +1,51 @@
+# Сборка и временные файлы
+/out/
+.gradle/
+/build/
+**/build/
+**/target/
+target/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings
+.factorypath
+
+# Настройки IDE (IntelliJ IDEA, Eclipse, VS Code)
+.idea/
+.vscode/
+*.launch
+*.pydevproject
+
+# Каталоги модулей и Spring Boot
+**/out/
+**/dist/
+*.log
+logs/
+**/.gradletasknamecache
+
+# Файлы конфигурации и окружения
+.env
+.env.local
+.env.*.local
+*.secret
+secrets.json
+
+# Базы данных (H2, SQLite, Derby и т.д.)
+*.h2.db
+*.lck
+*.log.lck
+*.state
+*.script
+
+# OS и временные файлы
+.DS_Store
+Thumbs.db
+ehcache.xml
+.history/
+*~
+*.swp
+*.swo
+*.tmp

@@ -1,0 +1,78 @@
+services:
+  localstack:
+    image: localstack/localstack:3.5
+    container_name: currency-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=eu-central-1
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker/localstack/init:/etc/localstack/init/ready.d
+    networks:
+      - currency-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: currency-postgres
+    environment:
+      - POSTGRES_DB=currency
+      - POSTGRES_USER=currency
+      - POSTGRES_PASSWORD=currency
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - currency-net
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: currency-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - currency-net
+
+  # Placeholders for application services.
+  # Add your service containers below to run everything together:
+  # currency-generator:
+  #   build:
+  #     context: .
+  #     dockerfile: currency-generator/Dockerfile
+  #   depends_on:
+  #     - localstack
+  #     - postgres
+  #   networks:
+  #     - currency-net
+  #
+  # core-service:
+  #   build:
+  #     context: .
+  #     dockerfile: core-service/Dockerfile
+  #   depends_on:
+  #     - localstack
+  #     - postgres
+  #   networks:
+  #     - currency-net
+  #
+  # notificator:
+  #   build:
+  #     context: .
+  #     dockerfile: notificator/Dockerfile
+  #   depends_on:
+  #     - localstack
+  #   networks:
+  #     - currency-net
+
+volumes:
+  localstack-data:
+  postgres-data:
+
+networks:
+  currency-net:
+    driver: bridge

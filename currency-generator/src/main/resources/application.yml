@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: currency-generator
+
+server:
+  port: 8081
+
+grpc:
+  server:
+    port: 9091
+
+currency:
+  base:
+    usd: 287
+    eur: 314

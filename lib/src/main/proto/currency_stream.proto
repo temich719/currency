@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package currency;
+
+import "google/protobuf/empty.proto";
+
+option java_multiple_files = true;
+option java_package = "com.example.currency.generator.rpc";
+
+message Currency {
+  string name = 1;
+  int32 cents = 2;
+}
+
+service CurrencyService {
+  rpc SendCurrencies(google.protobuf.Empty) returns (stream Currency);
+}
