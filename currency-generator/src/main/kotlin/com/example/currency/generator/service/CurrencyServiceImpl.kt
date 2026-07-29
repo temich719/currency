@@ -15,7 +15,7 @@ import kotlin.random.nextInt
 @GrpcService
 class CurrencyServiceImpl(
     @param:Value("\${currency.base.usd}") val baseUsdValue: Int,
-    @param:Value("\${currency.base.eur}")val baseEurValue: Int
+    @param:Value("\${currency.base.eur}") val baseEurValue: Int
 ) : CurrencyServiceGrpcKt.CurrencyServiceCoroutineImplBase() {
 
     companion object {
