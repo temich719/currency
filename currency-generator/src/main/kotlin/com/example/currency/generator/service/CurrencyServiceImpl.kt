@@ -20,7 +20,7 @@ class CurrencyServiceImpl(
 
     companion object {
         private const val DEVIATION: Int = 10
-        private const val DELAY: Long = 1000
+        private const val DELAY: Long = 5000
     }
 
     override fun sendCurrencies(request: Empty): Flow<Currency> = flow {
